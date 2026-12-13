@@ -1,6 +1,6 @@
 # Blind Reanalysis of Venus Phosphine (PH₃ 266.944 GHz) in ALMA QA3 Recalibrated Data
 
-<!-- ZENODO_DOI_BADGE_PLACEHOLDER -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25159245.svg)](https://doi.org/10.5281/zenodo.25159245)
 
 A pre-registered, blind, multi-estimator reanalysis of the claimed phosphine ($\mathrm{PH_3}\ J=1\text{–}0$, 266.944513 GHz) absorption feature in Venus's atmosphere using the official ALMA Science Archive QA3 recalibrated FITS cubes (`2018.A.00023.S`, `uid://A001/X13b3/X1f`) and Greaves et al. (2020) *Nature Astronomy* public source data (JCMT 2017 & pre-QA3 ALMA 2019).
 
@@ -80,6 +80,25 @@ PYTHONPATH=src python3 scripts/run_controls.py
 - **Greaves et al. (2020)**, *Nature Astronomy* 5, 655–664 — Public Source Data spreadsheets (`MOESM6_ESM.xlsx`, `MOESM7_ESM.xlsx`).
 - **JPL Molecular Spectroscopy Catalog / CDMS / HITRAN** — Rest frequencies for $\mathrm{PH_3}\ J=1\text{–}0$ (266.944513 GHz), $\mathrm{SO_2}\ 30_{9,21}\text{–}31_{8,24}$ (266.943329 GHz), and $\mathrm{HDO}\ 2_{2,0}\text{–}3_{1,3}$ (266.161070 GHz).
 - Prior critical reanalyses establishing the polynomial-ripple and $\mathrm{SO_2}$-blending framework: Snellen et al. (2020), Villanueva et al. (2021), Thompson (2021), Akins et al. (2021), and Lincowski et al. (2021).
+
+## Citation
+
+If you use this reanalysis, code, or results, please cite:
+
+> Pinho, R. (2026). *Blind Reanalysis of Venus Phosphine (PH₃ 266.944 GHz) in ALMA QA3 Recalibrated Data* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25159245
+
+```bibtex
+@dataset{pinho_2026_venus_phosphine_alma_qa3,
+  author       = {Pinho, Ricardo},
+  title        = {{Blind Reanalysis of Venus Phosphine (PH3 266.944 GHz) in ALMA QA3 Recalibrated Data}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25159245},
+  url          = {https://doi.org/10.5281/zenodo.25159245}
+}
+```
 
 ## License
 

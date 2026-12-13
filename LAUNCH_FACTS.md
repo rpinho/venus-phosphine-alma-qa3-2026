@@ -3,7 +3,7 @@
 **Project:** Blind Reanalysis of Venus Phosphine ($\mathrm{PH_3}$ 266.944 GHz) in ALMA QA3 Recalibrated Data  
 **Author:** Ricardo Pinho (ORCID `0009-0006-2744-2599`)  
 **Repository:** `https://github.com/rpinho/venus-phosphine-alma-qa3-2026`  
-**Zenodo DOI:** `PENDING_MINT`  
+**Zenodo DOI:** `https://doi.org/10.5281/zenodo.25159245` (Concept DOI: `10.5281/zenodo.25159244`)  
 **Referee Status:** Independent blind `CLEAN_ROOM` R2 **`ACCEPT`** (`0 FATAL`, `0 MINOR`, 13/13 pytest passing; see `REFEREE_R2.md`).  
 **Disclosure:** Directed by Ricardo Pinho; analysis and independent blind `CLEAN_ROOM` refereeing performed by AI agents; numbers reproduced bit-for-bit from a fresh clone. Not externally peer-reviewed.
 
