@@ -1,0 +1,49 @@
+{
+  "datasets": [
+    {
+      "name": "alma_qa3_cont.fits",
+      "description": "ALMA 2018.A.00023.S (uid://A001/X13b3/X1f) QA3 recalibrated Venus continuum image at 266.5 GHz",
+      "url": "https://almascience.nrao.edu/dataPortal/member.uid___A001_X13b3_X1f.Venus_sci.spw25_27_29_31_45_47_49_51_65_67_69_71.cont.I.manual.pbcor.fits",
+      "sha256": "56a903bb37691c2f02cd1e03df015646a432596500aa85dbee523740e411400a"
+    },
+    {
+      "name": "alma_qa3_spw25.fits",
+      "description": "ALMA 2018.A.00023.S QA3 recalibrated Venus narrow-band cube centered on PH3 J=1-0 (266.944513 GHz)",
+      "url": "https://almascience.nrao.edu/dataPortal/member.uid___A001_X13b3_X1f.Venus_sci.spw25_45_65.cube.I.manual.pbcor.fits",
+      "sha256": "3ce83c1fce0170f68fa597b16c5e11e786696c5897ef3f8083c5f1f001afd34f"
+    },
+    {
+      "name": "alma_qa3_spw27.fits",
+      "description": "ALMA 2018.A.00023.S QA3 recalibrated Venus narrow-band cube centered on HDO 2(2,0)-3(1,3) (266.161070 GHz) - positive control",
+      "url": "https://almascience.nrao.edu/dataPortal/member.uid___A001_X13b3_X1f.Venus_sci.spw27_47_67.cube.I.manual.pbcor.fits",
+      "sha256": "b1fcff17176460b3e1bf070521564971a862216ae9e9ef06623e7bd952a40f9b"
+    },
+    {
+      "name": "greaves2020_source_fig1_jcmt.xlsx",
+      "description": "Greaves et al. 2020 Nature Astronomy Source Data Fig 1b (JCMT 2017 Venus PH3 spectrum)",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-020-1174-4/MediaObjects/41550_2020_1174_MOESM6_ESM.xlsx",
+      "sha256": "4d10ff0a3ffe871ed6c94ff18bb1d90a6eea6a110fc71a18ed46e3c3af520f39"
+    },
+    {
+      "name": "greaves2020_source_fig2_alma.xlsx",
+      "description": "Greaves et al. 2020 Nature Astronomy Source Data Fig 2a/2b (pre-QA3 ALMA 2019 Venus PH3 spectra)",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41550-020-1174-4/MediaObjects/41550_2020_1174_MOESM7_ESM.xlsx",
+      "sha256": "2d4e4999808680a318dbdb6bb6f6b7273d6fc7817c809d796ca780a287b3d4df"
+    }
+  ],
+  "line_catalog_jpl": {
+    "PH3_1_0": {
+      "rest_freq_ghz": 266.944513,
+      "source": "JPL Molecular Spectroscopy Catalog tag 34001 / CDMS"
+    },
+    "SO2_30_9_21_31_8_24": {
+      "rest_freq_ghz": 266.943329,
+      "velocity_offset_vs_ph3_kms": 1.32964,
+      "source": "JPL Molecular Spectroscopy Catalog tag 64002 / HITRAN"
+    },
+    "HDO_2_2_0_3_1_3": {
+      "rest_freq_ghz": 266.161070,
+      "source": "JPL Molecular Spectroscopy Catalog tag 19002 (positive control in SPW27)"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# STATUS.md — Venus Phosphine (PH3 266.944 GHz) Blind Reanalysis
+
+- **2026-12-13T14:40Z**: Initialized git repo, fetched official ALMA QA3 recalibrated FITS cubes (`2018.A.00023.S`: continuum, SPW25 PH3 266.944 GHz, SPW27 HDO 266.161 GHz positive control) and Greaves et al. (2020) Nature Astronomy Source Data (JCMT 2017 Fig 1b + pre-QA3 ALMA 2019 Fig 2a/2b). Verified SHA-256 checksums. Committed pre-registered `FREEZE.md` (`4bf6bef`).
+- **2026-12-13T14:46Z**: Pre-unblinding HDO `266.161 GHz` positive control caught a real `uvcontsub` continuum-normalization bug (dividing by `median(S_disk) ~ -0.17` instead of `S_cont_disk = 114,428`). Fixed in `io.py`, added permanent regression test (`6d1593d`). HDO positive control then passed cleanly across all 3 estimators: `poly_line_N3 SNR = +17.97`, `gp_line SNR = +11.83`, `fourier_profile SNR = +11.40`.
+- **2026-12-13T15:00Z**: Added exact analytical GP REML gradient (`18x` speedup), Woodbury `O(k^3)` Fourier likelihood, splice-free real-OOB null generator + regression test, and `ASSUMPTIONS.md` with executable proofs/counterexamples (`5b41f35`). All 10 pytest tests pass.
+- **2026-12-13T15:25Z**: Completed full **6,000-spectrum control swarm** on M4 (`3,000` planted PH3/SO2 injections + `3,000` null controls, `1154s`):
+  - Pure PH3 injection recovery (`15–25 ppb`, `FWHM=5 km/s`): `100.0%` (`gp`, `fourier`), `|bias| < 0.8%`, `z_std in [1.01, 1.09]`.
+  - Pure SO2 (`100 ppb`, `0 ppb PH3`): single-line PH3-only fit gives `98.75%` (`gp`) / `95.75%` (`fourier`) false PH3 detections; simultaneous PH3+SO2 deblending drops false PH3 to `0.25%` while recovering SO2 at `100.0%`.
+  - Synthetic ripple nulls (`n=1,500`): `gp` `0.93%` (3σ) / `0.00%` (5σ), `fourier` `0.33%` (3σ) / `0.00%` (5σ), vs **`poly_masked(N=12)` `29.53%` (3σ) / `22.33%` (5σ)** (`SNR std = 9.36`)!
+  - Real OOB ALMA nulls (`n=1,500`): `gp` `2.67%` (3σ, `c_oob = 1.463`), `fourier` `4.33%` (3σ) / `0.00%` (5σ, `c_oob = 1.643`), vs `poly_masked(N=12)` `24.87%` (3σ) / `15.87%` (5σ). Committed pre-unblinding empirical OOB calibration amendment (`02af390`).
+- **2026-12-13T15:41Z**: Unblinded real Venus 266.944 GHz spectra (`results/unblind_results.json`):
+  - **ALMA 2019 QA3 SPW25 (`FWHM = 5.0 km/s`)**: **No statistically significant PH3 detection.**
+    - `gp_line`: `A = +1.61e-5 +/- 7.60e-6`, `SNR = +2.11` (calibrated `+1.44`), `UL95 = 2.28 ppb` (calibrated **`2.75 ppb`**).
+    - `fourier_profile`: `A = +1.65e-6 +/- 6.62e-6`, `SNR = +0.25` (calibrated `+0.15`), `UL95 = 1.00 ppb` (calibrated **`1.56 ppb`**).
+    - `poly_joint`: swings wildly from `+4.68σ` (`N=3`) and `+7.02σ` (`N=6`, masked `+11.79σ`) down to **`-0.82σ` (`N=12`, masked `-3.89σ`)**.
+    - Limb annulus (`20–50%`) shows inverted negative/emission signal (`gp SNR = -2.57`, `poly3 SNR = -6.25`), opposite to optically thin limb brightening.
+  - **Greaves 2020 JCMT 2017 Fig 1b**: Sub-3σ across all 3 joint models (`gp +2.39σ`, `fourier +2.92σ`, `poly3 +2.86σ`, `UL95 = 19.4–26.2 ppb`); SO2-only at `+1.33 km/s` fits better (`gp +3.38σ`), and simultaneous PH3+SO2 deblending collapses PH3 to **`SNR = -0.35` (`gp`) / `-0.11` (`fourier`)**.
+  - **Greaves 2020 pre-QA3 ALMA Fig 2a**: `~9e-5` dip (`+13.3σ` GP) present in pre-QA3 Callisto-miscalibrated data vanishes after ALMA QA3 recalibration.
+- **2026-12-13T15:44Z**: Wrote `GRIEF.md`; verified initial fresh-clone rerun (`4d06454`).
+- **2026-12-13T15:52Z (R1 Referee Revision — All 5 MINOR items fixed)**:
+  - **M1**: Added exact ALMA `CASAMBM` per-channel `BEAMS` BINTABLE parser (`Omega_cont / Omega_line(ch)` median `0.860193`) + fixed quoted FITS string `/` parser (`'Jy/beam'`) in `src/venus_ph3/io.py` + 2 permanent pytest regression tests.
+  - **M2**: Added `lc_to_ppb_so2` (`SO2_LC_PER_PPB_AT_3KMS = 1.5e-6`), aligned `so2_only` `lorentz_frac=0.5`, and added pytest unit test (JCMT `so2_only` GP now correctly reports `231.2 ppb` SO2, `SNR = +3.37`).
+  - **M3 & M4**: Switched primary OOB calibration to undiluted correlation-preserving `c_oob_corr` (`gp = 1.6551`, `fourier = 1.9016`, `poly_N3 = 3.3811`, `poly_masked_N12 = 7.4072`) alongside `c_oob_pooled`, emitted `se_A_cal`, `snr_cal`, `ul95_lc_cal`, `ul95_ppb_cal` directly in `results/unblind_results.json`, updated blinding guard docstring, and disclosed GP `fast_mode` optimizer sensitivity in `GRIEF.md`.
+  - **Updated Beam-Corrected + Undiluted-Calibrated ALMA QA3 SPW25 PH3 (`FWHM = 5.0 km/s`)**:
+    - `gp_line`: `A = +1.38e-5 ± 6.53e-6`, `SNR = +2.11` (`snr_cal = +1.28`), **`UL95 = 1.96 ppb` (`ul95_ppb_cal = 2.53 ppb` / `3.16e-5` l:c)**.
+    - `fourier_profile`: `A = +1.42e-6 ± 5.70e-6`, `SNR = +0.25` (`snr_cal = +0.13`), **`UL95 = 0.86 ppb` (`ul95_ppb_cal = 1.54 ppb` / `1.92e-5` l:c)**.
+    - `poly_joint N=3`: `SNR = +4.68` (`snr_cal = +1.38`), `ul95_ppb_cal = 5.28 ppb`; `poly_joint N=12`: `SNR = -0.82` (`snr_cal = -0.27`).
+  - **M5**: Ignored `data/raw/alma_qa3_readme.txt`, added `27`/`73` bin errata in `FREEZE.md`, passed 13/13 pytest tests, and verified clean fresh-clone bit-for-bit reproducibility.

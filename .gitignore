@@ -1,0 +1,8 @@
+data/raw/*.fits
+data/raw/*.zip
+data/raw/*.tar
+data/raw/alma_qa3_readme.txt
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or reanalysis, please cite it as below."
+title: "Blind Reanalysis of Venus Phosphine (PH3 266.944 GHz) in ALMA QA3 Recalibrated Data"
+type: dataset
+authors:
+  - family-names: "Pinho"
+    given-names: "Ricardo"
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+date-released: "2026-12-13"
+version: "1.0.0"
+license: "CC-BY-4.0"
+repository-code: "https://github.com/rpinho/venus-phosphine-alma-qa3-2026"
+abstract: >-
+  Pre-registered, blind, multi-estimator reanalysis of the claimed phosphine
+  (PH3 J=1-0, 266.944513 GHz) absorption feature in Venus's atmosphere using
+  official ALMA QA3 recalibrated FITS cubes (2018.A.00023.S) and Greaves et al.
+  (2020) Nature Astronomy public source data, calibrated against a 6,000-spectrum
+  control swarm and HDO 266.161 GHz positive control. Directed by Ricardo Pinho;
+  analysis and independent blind CLEAN_ROOM refereeing performed by AI agents;
+  numbers reproduced bit-for-bit from a fresh clone. Not externally peer-reviewed.
+keywords:
+  - Venus
+  - phosphine
+  - ALMA
+  - QA3
+  - planetary atmospheres
+  - spectroscopy
+  - Gaussian processes
+  - reproducibility

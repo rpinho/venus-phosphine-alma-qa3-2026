@@ -1,0 +1,66 @@
+{
+  "A1_ripple_vs_fwhm": {
+    "cosine_similarity_fwhm5_vs_period_kms": {
+      "8.0": 0.0816,
+      "10.0": 0.107,
+      "12.0": 0.1381,
+      "15.0": 0.1764,
+      "18.0": 0.227,
+      "25.0": 0.2816,
+      "35.0": 0.3651,
+      "50.0": 0.3095
+    },
+    "gp_recovery_ratio_fwhm5": 1.0,
+    "gp_recovery_ratio_fwhm15": 1.0
+  },
+  "A2_masked_poly_runge_inflation": {
+    "3": {
+      "true_to_naive_var_ratio": 1.222,
+      "outer_rms_suppression": 0.9851,
+      "exact_white_noise_snr_std_inflation": 1.114
+    },
+    "4": {
+      "true_to_naive_var_ratio": 1.427,
+      "outer_rms_suppression": 0.9801,
+      "exact_white_noise_snr_std_inflation": 1.207
+    },
+    "5": {
+      "true_to_naive_var_ratio": 1.427,
+      "outer_rms_suppression": 0.9751,
+      "exact_white_noise_snr_std_inflation": 1.21
+    },
+    "6": {
+      "true_to_naive_var_ratio": 1.728,
+      "outer_rms_suppression": 0.9701,
+      "exact_white_noise_snr_std_inflation": 1.335
+    },
+    "8": {
+      "true_to_naive_var_ratio": 2.178,
+      "outer_rms_suppression": 0.9602,
+      "exact_white_noise_snr_std_inflation": 1.506
+    },
+    "10": {
+      "true_to_naive_var_ratio": 2.86,
+      "outer_rms_suppression": 0.9502,
+      "exact_white_noise_snr_std_inflation": 1.735
+    },
+    "12": {
+      "true_to_naive_var_ratio": 3.905,
+      "outer_rms_suppression": 0.9403,
+      "exact_white_noise_snr_std_inflation": 2.038
+    }
+  },
+  "A3_so2_ph3_blend": {
+    "velocity_separation_kms": 1.3297,
+    "profile_cosine_similarity": 0.8403,
+    "deblend_se_inflation_factor": 1.844,
+    "pure_100ppb_so2_false_ph3_depth_lc": 0.00010010602036214066,
+    "leakage_fraction_of_so2_depth": 0.6674
+  },
+  "A5_limb_slant_path_ratio": {
+    "optically_thin_limb_to_core_depth_ratio": 2.765
+  },
+  "A6_rt_altitude_sensitivity": {
+    "contrast_ratio_meso_to_cloud": 2.143
+  }
+}
